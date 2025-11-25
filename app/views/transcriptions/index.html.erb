@@ -1,0 +1,43 @@
+<div class="max-w-2xl mx-auto p-6 font-sans">
+  <h1 class="text-3xl font-bold mb-6">Voice Transcriber & Summarizer</h1>
+
+  <div data-controller="recorder" 
+       data-recorder-api-key-value="<%= ENV['DEEPGRAM_API_KEY'] %>">
+    <div class="flex gap-4 mb-6">
+        <button data-action="click->recorder#start" 
+              data-recorder-target="startBtn">
+            Start Listening
+        </button>
+        <button data-action="click->recorder#stop" 
+              data-recorder-target="stopBtn">
+            Stop Listening
+        </button>
+
+        <span data-recorder-target="status" class="py-2 text-gray-500 italic">Ready...</span>
+
+        <!-- Live Transcript Area -->
+        <div>
+        <h3 >Live Transcript:</h3>
+        <div data-recorder-target="output"></div>
+        </div>
+
+        <div data-recorder-target="summaryContainer">
+            <h3 >AI Summary:</h3>
+            <div data-recorder-target="summaryOutput"></div>
+        </div>
+    </div>
+    <hr class="my-8">
+    <h2 class="text-xl font-bold mb-4">Previous Transcriptions</h2>
+    <% @transcriptions.each do |t| %>
+      <div class="mb-4 p-4 border rounded shadow-sm">
+        <p class="text-gray-600 text-sm mb-1"><%= t.created_at.strftime("%b %d, %H:%M") %></p>
+        <p class="mb-2"><%= t.raw_content.truncate(100) %></p>
+        <% if t.summary.present? %>
+          <div class="bg-gray-100 p-2 text-sm rounded"><strong>Summary:</strong> <%= t.summary %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<meta name="csrf-token" content="<%= form_authenticity_token %>">
